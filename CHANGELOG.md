@@ -1,6 +1,7 @@
-# Unreleased
+# 0.10.0-beta.1
 
 - Added: split payment per sales channel. With a subaccount ID (`RS_...`) set for a sales channel, its payments settle to that Flutterwave subaccount, which bears Flutterwave's fees; the main account keeps nothing.
+- Added: optional platform fee on split payments, per sales channel. `platformFeePercent` sets the share of each payment the main account keeps (rounded to two decimals) and `platformFeeCap` caps it per order in major units (0 means no cap). Both default to 0, which keeps today's behaviour.
 
 # 0.9.0-beta.2
 

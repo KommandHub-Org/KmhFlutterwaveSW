@@ -1,3 +1,8 @@
+# 0.10.0-beta.1
+
+- Neu: Zahlungsaufteilung pro Verkaufskanal. Ist für einen Verkaufskanal eine Subaccount-ID (`RS_...`) gesetzt, werden seine Zahlungen an diesen Flutterwave-Subaccount ausgezahlt, der die Flutterwave-Gebühren trägt; das Hauptkonto behält nichts.
+- Neu: optionale Plattformgebühr auf aufgeteilte Zahlungen, pro Verkaufskanal. `platformFeePercent` legt den Anteil jeder Zahlung fest, den das Hauptkonto behält (auf zwei Nachkommastellen gerundet), `platformFeeCap` begrenzt ihn pro Bestellung in Hauptwährungseinheiten (0 bedeutet keine Obergrenze). Beide sind standardmäßig 0, das bisherige Verhalten bleibt erhalten.
+
 # 0.9.0-beta.2
 
 Vorabversion für interne Entwicklung, QA und Sandbox-/Staging-Tests. Behebt

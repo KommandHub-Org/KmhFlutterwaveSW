@@ -212,6 +212,17 @@ class ConfigTest extends TestCase
         static::assertSame('RS_ABC', $this->config->getSubaccountId('sales-channel-id'));
     }
 
+    public function testPlatformFeeSettingsArePerSalesChannel(): void
+    {
+        $this->systemConfigService->method('getFloat')->willReturnMap([
+            [Config::KEY . 'platformFeePercent', 'sales-channel-id', 1.5],
+            [Config::KEY . 'platformFeeCap', 'sales-channel-id', 1500.0],
+        ]);
+
+        static::assertSame(1.5, $this->config->getPlatformFeePercent('sales-channel-id'));
+        static::assertSame(1500.0, $this->config->getPlatformFeeCap('sales-channel-id'));
+    }
+
     public function testGetTitleFallsBackToDefaultWhenUnset(): void
     {
         $this->systemConfigService->method('get')->willReturn(null);

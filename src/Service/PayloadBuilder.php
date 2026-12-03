@@ -63,8 +63,10 @@ class PayloadBuilder
 
         // 5. Assemble the payload. The amount stays in major units: Flutterwave V3
         //    charges the value it is given, so scaling it here would overcharge.
+        $amount = $orderTransaction->getAmount()->getTotalPrice();
+
         return new PaymentPayload(
-            $orderTransaction->getAmount()->getTotalPrice(),
+            $amount,
             $currency->getIsoCode(),
             $orderTransaction->getId(),
             $returnUrl,
@@ -74,7 +76,20 @@ class PayloadBuilder
             $this->settingService->getTitle($salesChannelId),
             $this->settingService->getLogo($salesChannelId),
             $this->settingService->getDescription($salesChannelId),
-            $this->settingService->getSubaccountId($salesChannelId)
+            $this->settingService->getSubaccountId($salesChannelId),
+            $this->platformFee($amount, $salesChannelId)
         );
+    }
+
+    /**
+     * The main account's flat cut of a split payment: the configured percent of the amount, rounded to
+     * two decimals and held at the cap (a cap of 0 means no cap).
+     */
+    private function platformFee(float $amount, string $salesChannelId): float
+    {
+        $fee = max(0.0, round($amount * $this->settingService->getPlatformFeePercent($salesChannelId) / 100, 2));
+        $cap = $this->settingService->getPlatformFeeCap($salesChannelId);
+
+        return $cap > 0 ? min($fee, $cap) : $fee;
     }
 }
