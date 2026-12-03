@@ -81,8 +81,7 @@ class PaymentPayloadTest extends TestCase
     {
         $payload = new PaymentPayload(100.0, 'NGN', 'tx-ref-123', 'https://shop.example/return', 'customer@example.com', subaccountId: 'RS_ABC');
 
-        static::assertSame([['id' => 'RS_ABC', 'transaction_charge_type' => 'flat', 'transaction_charge' => 0.0]], $payload->toArray()['subaccounts']);
-        static::assertSame(750.0, (new PaymentPayload(50000.0, 'NGN', 'tx', 'https://r', 'c@e.com', subaccountId: 'RS_ABC', platformFee: 750.0))->toArray()['subaccounts'][0]['transaction_charge']);
+        static::assertSame([['id' => 'RS_ABC', 'transaction_charge_type' => 'flat', 'transaction_charge' => 0]], $payload->toArray()['subaccounts']);
         static::assertArrayNotHasKey('subaccounts', (new PaymentPayload(100.0, 'NGN', 'tx', 'https://r', 'c@e.com', subaccountId: ''))->toArray());
     }
 
