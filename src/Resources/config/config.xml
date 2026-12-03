@@ -208,6 +208,47 @@
                 les frais Flutterwave ; le compte principal ne garde rien. Laisser vide pour verser au compte principal.
             </helpText>
         </input-field>
+
+        <input-field type="float">
+            <name>platformFeePercent</name>
+            <label>Platform fee (%)</label>
+            <label lang="de-DE">Plattformgebühr (%)</label>
+            <label lang="fr-FR">Frais de plateforme (%)</label>
+            <defaultValue>0</defaultValue>
+            <min>0</min>
+            <max>100</max>
+            <helpText>
+                Set per sales channel: percent of each split payment the main account keeps. 0 keeps nothing.
+            </helpText>
+            <helpText lang="de-DE">
+                Pro Verkaufskanal: Prozentsatz jeder aufgeteilten Zahlung, den das Hauptkonto behält. 0 behält nichts.
+            </helpText>
+            <helpText lang="fr-FR">
+                Par canal de vente : pourcentage de chaque paiement fractionné conservé par le compte principal. 0 ne
+                conserve rien.
+            </helpText>
+        </input-field>
+
+        <input-field type="float">
+            <name>platformFeeCap</name>
+            <label>Platform fee cap</label>
+            <label lang="de-DE">Obergrenze der Plattformgebühr</label>
+            <label lang="fr-FR">Plafond des frais de plateforme</label>
+            <defaultValue>0</defaultValue>
+            <min>0</min>
+            <helpText>
+                Highest platform fee per order, in the order currency's major units (e.g. 1500 for ₦1,500). 0 means no
+                cap.
+            </helpText>
+            <helpText lang="de-DE">
+                Höchste Plattformgebühr pro Bestellung in der Hauptwährungseinheit der Bestellung (z. B. 1500 für
+                ₦1.500). 0 bedeutet keine Obergrenze.
+            </helpText>
+            <helpText lang="fr-FR">
+                Frais de plateforme maximum par commande, en unités principales de la devise (ex. 1500 pour 1 500 ₦).
+                0 signifie aucun plafond.
+            </helpText>
+        </input-field>
     </card>
 
     <card>

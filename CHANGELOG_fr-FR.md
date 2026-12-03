@@ -1,3 +1,8 @@
+# 0.10.0-beta.1
+
+- Ajout : paiement fractionné par canal de vente. Avec un ID de sous-compte (`RS_...`) défini pour un canal de vente, ses paiements sont versés à ce sous-compte Flutterwave, qui supporte les frais Flutterwave ; le compte principal ne garde rien.
+- Ajout : frais de plateforme optionnels sur les paiements fractionnés, par canal de vente. `platformFeePercent` fixe la part de chaque paiement conservée par le compte principal (arrondie à deux décimales) et `platformFeeCap` la plafonne par commande en unités principales (0 signifie aucun plafond). Les deux valent 0 par défaut, ce qui conserve le comportement actuel.
+
 # 0.9.0-beta.2
 
 Version préliminaire pour le développement interne, l'assurance qualité et les
