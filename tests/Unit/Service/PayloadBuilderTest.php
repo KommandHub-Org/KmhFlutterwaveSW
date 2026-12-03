@@ -6,7 +6,6 @@ namespace Kommandhub\FlutterwaveSW\Tests\Unit\Service;
 
 use Kommandhub\FlutterwaveSW\Service\PayloadBuilder;
 use Kommandhub\FlutterwaveSW\Setting\Service\Config;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Shopware\Core\Checkout\Cart\Price\Struct\CalculatedPrice;
 use Shopware\Core\Checkout\Cart\Tax\Struct\CalculatedTaxCollection;
@@ -86,46 +85,6 @@ class PayloadBuilderTest extends TestCase
         $this->assertEquals('http://logo.url', $payloadArray['customizations']['logo']);
         $this->assertEquals('Test Description', $payloadArray['customizations']['description']);
         $this->assertSame('RS_ABC', $payloadArray['subaccounts'][0]['id']);
-    }
-
-    /**
-     * @return iterable<string, array{float, float, float, float}> amount, percent, cap, expected fee
-     */
-    public static function platformFeeProvider(): iterable
-    {
-        yield 'percent below cap' => [50000.0, 1.5, 1500.0, 750.0];
-        yield 'percent above cap is capped' => [200000.0, 1.5, 1500.0, 1500.0];
-        yield 'cap 0 means no cap' => [200000.0, 1.5, 0.0, 3000.0];
-        yield 'percent 0 takes nothing' => [200000.0, 0.0, 1500.0, 0.0];
-        yield 'rounded to two decimals' => [1234.56, 0.5, 1500.0, 6.17];
-    }
-
-    #[DataProvider('platformFeeProvider')]
-    public function testSubaccountChargeIsThePlatformFeeHeldAtTheCap(float $amount, float $percent, float $cap, float $expected): void
-    {
-        $orderTransaction = new OrderTransactionEntity();
-        $orderTransaction->setId('transaction-id');
-        $orderTransaction->setAmount(new CalculatedPrice($amount, $amount, new CalculatedTaxCollection(), new TaxRuleCollection()));
-
-        $order = new OrderEntity();
-        $order->setSalesChannelId('sales-channel-id');
-        $currency = new CurrencyEntity();
-        $currency->setIsoCode('NGN');
-        $order->setCurrency($currency);
-        $orderCustomer = new OrderCustomerEntity();
-        $orderCustomer->setEmail('test@example.com');
-        $orderCustomer->setFirstName('John');
-        $orderCustomer->setLastName('Doe');
-        $order->setOrderCustomer($orderCustomer);
-        $orderTransaction->setOrder($order);
-
-        $this->config->method('getSubaccountId')->willReturn('RS_ABC');
-        $this->config->method('getPlatformFeePercent')->with('sales-channel-id')->willReturn($percent);
-        $this->config->method('getPlatformFeeCap')->with('sales-channel-id')->willReturn($cap);
-
-        $payload = $this->payloadBuilder->build($orderTransaction, new PaymentTransactionStruct('transaction-id', 'http://return.url'));
-
-        static::assertSame($expected, $payload->toArray()['subaccounts'][0]['transaction_charge']);
     }
 
     public function testBuildThrowsExceptionWhenOrderIsMissing(): void

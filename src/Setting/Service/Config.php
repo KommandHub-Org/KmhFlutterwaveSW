@@ -111,18 +111,6 @@ class Config
         return $this->getString('subaccountId', $salesChannelId);
     }
 
-    /** Platform fee in percent of the order amount, taken from split payments; 0 takes none. */
-    public function getPlatformFeePercent(?string $salesChannelId = null): float
-    {
-        return $this->systemConfigService->getFloat(self::KEY . 'platformFeePercent', $salesChannelId);
-    }
-
-    /** Cap on the platform fee per order, in major units; 0 means no cap. */
-    public function getPlatformFeeCap(?string $salesChannelId = null): float
-    {
-        return $this->systemConfigService->getFloat(self::KEY . 'platformFeeCap', $salesChannelId);
-    }
-
     public function getTitle(?string $salesChannelId = null): string
     {
         return $this->getString('title', $salesChannelId) ?: 'Pay with Flutterwave';
