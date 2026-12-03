@@ -1,6 +1,7 @@
-# Unreleased
+# 0.10.0
 
 - Added: split payment per sales channel. With a subaccount ID (`RS_...`) set for a sales channel, its payments settle to that Flutterwave subaccount, which bears Flutterwave's fees; the main account keeps nothing.
+- Changed: the release zip ships runtime files only (255 KB instead of 1.1 MB).
 
 # 0.9.0-beta.2
 

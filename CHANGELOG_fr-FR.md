@@ -1,3 +1,8 @@
+# 0.10.0
+
+- Ajouté : paiement fractionné par canal de vente. Si un ID de sous-compte (`RS_...`) est défini pour un canal de vente, ses paiements sont versés intégralement à ce sous-compte Flutterwave, qui supporte les frais Flutterwave ; le compte principal ne conserve rien.
+- Modifié : l'archive ZIP de la version ne contient plus que les fichiers d'exécution (255 Ko au lieu de 1,1 Mo).
+
 # 0.9.0-beta.2
 
 Version préliminaire pour le développement interne, l'assurance qualité et les

@@ -1,3 +1,8 @@
+# 0.10.0
+
+- Neu: Split-Zahlung pro Verkaufskanal. Ist für einen Verkaufskanal eine Subaccount-ID (`RS_...`) hinterlegt, gehen seine Zahlungen vollständig an diesen Flutterwave-Subaccount, der die Flutterwave-Gebühren trägt; das Hauptkonto behält nichts.
+- Geändert: Das Release-ZIP enthält nur noch Laufzeitdateien (255 KB statt 1,1 MB).
+
 # 0.9.0-beta.2
 
 Vorabversion für interne Entwicklung, QA und Sandbox-/Staging-Tests. Behebt
